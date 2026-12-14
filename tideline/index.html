@@ -12,20 +12,25 @@
   font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;box-sizing:border-box}
 .tl-nav *,.tl-footer *{box-sizing:border-box}
 .tl-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--tl-line)}
-.tl-nav-in{max-width:1120px;margin:0 auto;height:64px;padding:0 20px;display:flex;align-items:center;gap:24px}
+.tl-nav-in{max-width:1120px;margin:0 auto;min-height:64px;padding:0 20px;display:flex;align-items:center;gap:24px}
 .tl-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--tl-navy);font-weight:700;font-size:19px;letter-spacing:-.01em}
 .tl-brand img{width:30px;height:30px;display:block}
-.tl-brand small{font-weight:500;font-size:13px;color:var(--tl-ink2);letter-spacing:0;margin-left:2px}
 .tl-links{display:flex;gap:26px;margin-left:auto}
-.tl-links a{color:var(--tl-ink2);text-decoration:none;font-size:15px;font-weight:500}
+.tl-links a{color:var(--tl-ink2);text-decoration:none;font-size:15px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
 .tl-links a:hover{color:var(--tl-navy)}
+.tl-links a[aria-current="page"]{color:var(--tl-navy);border-bottom-color:var(--tl-blue)}
 .tl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;line-height:1.1;transition:background .15s,transform .15s}
 .tl-btn-blue{background:var(--tl-blue);color:#fff}
 .tl-btn-blue:hover{background:var(--tl-blue2)}
 .tl-btn:active{transform:translateY(1px)}
 .tl-btn:focus-visible,.tl-links a:focus-visible,.tl-footer a:focus-visible,.tl-brand:focus-visible{outline:3px solid #1f7ae0;outline-offset:3px}
 .tl-nav .tl-btn{margin-left:8px}
-@media (max-width:760px){.tl-links{display:none}.tl-nav .tl-btn{margin-left:auto;min-height:40px;padding:0 14px;font-size:14px}.tl-brand small{display:none}}
+@media (max-width:760px){
+  .tl-nav-in{flex-wrap:wrap;gap:0 12px;padding:8px 16px 0}
+  .tl-nav .tl-btn{margin-left:auto;min-height:40px;padding:0 14px;font-size:14px}
+  .tl-links{order:3;width:100%;margin:6px 0 0;gap:20px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .tl-links a{font-size:14px;white-space:nowrap}
+}
 .tl-footer{background:var(--tl-navy);color:#c9d6e3;padding:48px 20px 36px;margin-top:0}
 .tl-footer-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
 .tl-footer .tl-brand{color:#fff}
@@ -36,7 +41,6 @@
 .tl-footer a:hover{text-decoration:underline}
 .tl-footer-note{max-width:1120px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#8fa6bd;line-height:1.6}
 @media (max-width:760px){.tl-footer-in{grid-template-columns:1fr 1fr}.tl-footer-in>div:first-child{grid-column:1/-1}}
-
 :root{--navy:#0b2a4a;--navy2:#123a62;--sea:#1f7ae0;--sky:#7fd3f0;--chart:#f4f8fb;--ink:#13253a;--ink2:#4a5d73;--ink3:#6b7f94;--line:#dfe7ef;--blue:#1764c9;--blue2:#0f53ad;--buoy:#e8562a;--ok:#127a4a;--bad:#b42318;
   --serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 *,*::before,*::after{box-sizing:border-box}
@@ -214,8 +218,8 @@ section{padding:88px 0}
 </head>
 <body>
 <header class="tl-nav"><div class="tl-nav-in">
-  <a class="tl-brand" href="/home/"><img src="/assets/mark.svg" alt="" width="30" height="30">Tideline<small>for marinas</small></a>
-  <nav class="tl-links" aria-label="Main"><a href="#how">How it works</a><a href="#handles">What it handles</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="tl-brand" href="/home/"><img src="/assets/mark.svg" alt="" width="30" height="30">Tideline</a>
+  <nav class="tl-links" aria-label="Main"><a href="/tideline/" aria-current="page">For marinas</a><a href="/">Tideline PAY</a><a href="mailto:jack@tidelinetech.com">Contact</a></nav>
   <a class="tl-btn tl-btn-blue" href="#pilot">Start a free pilot</a>
 </div></header>
 <main>
@@ -418,11 +422,11 @@ section{padding:88px 0}
   <div class="tl-footer-in">
     <div>
       <a class="tl-brand" href="/home/"><img src="/assets/mark.svg" alt="" width="30" height="30">Tideline</a>
-      <p>The phone line that never goes to voicemail, built for marinas and boatyards on the Chesapeake Bay and beyond.</p>
+      <p>Phone answering and text-to-pay tools for marinas, boatyards and service businesses, from Tideline Technologies LLC.</p>
     </div>
     <div>
-      <h4>Product</h4>
-      <ul><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#pilot">Start a free pilot</a></li><li><a href="/">Tideline PAY</a></li></ul>
+      <h4>Products</h4>
+      <ul><li><a href="/tideline/">Tideline for marinas</a></li><li><a href="/tideline/#pilot">Start a free pilot</a></li><li><a href="/">Tideline PAY</a></li></ul>
     </div>
     <div>
       <h4>Company</h4>
